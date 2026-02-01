@@ -1,0 +1,5 @@
+# Ignore jenkins war
+jenkins.war
+
+# Ignore PowerPoint files
+PostmanAPI_Autotest.pptx

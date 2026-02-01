@@ -1,0 +1,65 @@
+{
+  "info": {
+    "_postman_id": "82cc9bfa-9c4b-4d24-9f5b-903faa948a70",
+    "name": "GraphQL_Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51754307",
+    "_collection_link": "https://go.postman.co/collection/51754307-82cc9bfa-9c4b-4d24-9f5b-903faa948a70?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Query",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query ($characterId: Int!, $episodeId: Int!) {\r\n  character(characterId: $characterId) {\r\n    id\r\n    name\r\n    type\r\n  }\r\n  location(locationId: 28380) {\r\n    id\r\n    name\r\n    dimension\r\n  }\r\n  episode(episodeId: $episodeId) {\r\n    id\r\n    name\r\n    air_date\r\n    episode\r\n    characters {\r\n      id\r\n      name\r\n      type\r\n    }\r\n    created\r\n  }\r\n  characters\r\n  (filters: {gender: \"Male\", type: \"Evil\"}, \r\n   pagination: {limit: 5, page: 5} ) {\r\n    info {\r\n      count\r\n      pages\r\n      next\r\n      prev\r\n    }\r\n    result {\r\n      id\r\n      name\r\n      type\r\n      status\r\n      gender\r\n    }\r\n  }\r\n  \r\n  episodes\r\n  (filters: {name: \"SWTBot Espisode\"})\r\n  {\r\n    info\r\n    {\r\n      count\r\n    }\r\n    result\r\n    {\r\n      id\r\n      name\r\n      episode\r\n    }\r\n  }\r\n}\r\n",
+            "variables": "{\r\n  \"characterId\": 20978,\r\n  \"episodeId\": 19135\r\n}"
+          }
+        },
+        "url": {
+          "raw": "https://rahulshettyacademy.com/gq/graphql",
+          "protocol": "https",
+          "host": [
+            "rahulshettyacademy",
+            "com"
+          ],
+          "path": [
+            "gq",
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Mutations",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation ($locationName: String!, $characterName: String!, $espisodeName: String!) {\r\n  createLocation(location: {name: $locationName, type: \"Southzone\", dimension: \"123\"}) {\r\n    id\r\n  }\r\n  \r\n  createCharacter(character: {name:$characterName, type: \"Evil\", status: \"Single\", species: \"Human\", gender: \"Male\", image: \"ImageSepTuan\", originId: 28380, locationId: 28381}) \r\n  {\r\n    id\r\n  }\r\n  \r\n  createEpisode(episode: {name: $espisodeName, air_date: \"28th Jan 2026\", episode: \"1\"}) {\r\n    id\r\n  }\r\n  \r\n  deleteLocations(locationIds: 28370) {\r\n    locationsDeleted\r\n  }\r\n}\r\n",
+            "variables": "{\r\n  \"locationName\": \"Newzealand\",\r\n  \"characterName\": \"SepTuan\",\r\n  \"espisodeName\": \"SWTBot Espisode\"\r\n}"
+          }
+        },
+        "url": {
+          "raw": "https://rahulshettyacademy.com/gq/graphql",
+          "protocol": "https",
+          "host": [
+            "rahulshettyacademy",
+            "com"
+          ],
+          "path": [
+            "gq",
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

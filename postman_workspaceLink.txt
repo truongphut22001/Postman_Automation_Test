@@ -1,0 +1,4 @@
+Workspace link:
+1. https://www.postman.com/truongphut22001-990165/workspace/postman-autotest
+2. https://www.postman.com/truongphut22001-990165/workspace/e2e-ecommerce-api-test
+3. https://www.postman.com/truongphut22001-990165/graphql-postman/
